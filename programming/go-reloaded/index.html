@@ -61,6 +61,7 @@
       </span>
     </a>
     <nav class="nav" aria-label="On this page">
+      <a href="#glance">At a glance</a>
       <a href="#overview">Overview</a>
       <a href="#build">How it's built</a>
       <a href="#testing">Testing</a>
@@ -87,6 +88,20 @@
         <div><dt>Team</dt><dd>Solo project</dd></div>
         <div><dt>Tests</dt><dd>48 cases, 7 test functions</dd></div>
       </dl>
+    </div>
+  </section>
+
+  <section class="section glance" id="glance">
+    <div class="wrap">
+      <h2 class="section__head">At a glance</h2>
+      <ul class="stats" aria-label="Results"><li><b><bdi dir="ltr">48</bdi></b><span>test cases</span></li><li><b><bdi dir="ltr">95%</bdi></b><span>code coverage</span></li><li><b><bdi dir="ltr">8/8</bdi></b><span>official examples matched exactly</span></li></ul>
+      <h3 class="sub">Skills this project shows</h3>
+      <ul class="checks">
+        <li><strong>Text and number processing.</strong> Parses inline instructions, converts hexadecimal and binary, and applies punctuation, quote and article rules.</li>
+        <li><strong>Breaking a problem into steps.</strong> Four editing rules run in a fixed, justified order, each in its own file.</li>
+        <li><strong>Edge-case thinking.</strong> Where the brief was silent, each decision is written down with its reason, and the user's text is never lost.</li>
+        <li><strong>Table-driven testing.</strong> 48 cases checked by one loop, plus tests for real files and every error path.</li>
+      </ul>
     </div>
   </section>
 
@@ -160,6 +175,19 @@
         <li><strong>Punctuation before quotes,</strong> so <code>raincoat . '</code> becomes <code>raincoat.</code> first and then <code>raincoat.'</code>, which is the correct result.</li>
       </ul>
 
+      <h3 class="sub">Code sample</h3>
+      <p class="pipeline-note">The heart of the program, from <code>process.go</code>. Each rule is one small function, so the whole pipeline reads in a few lines.</p>
+      <pre class="code-sample" dir="ltr"><code>// processLine runs every rule in order. The order matters:
+// modifiers must run first because they change and remove words.
+func processLine(line string) string {
+    words := strings.Fields(line)
+    words = applyModifiers(words)
+    words = fixArticles(words)
+    words = fixPunctuation(words)
+    words = fixQuotes(words)
+    return strings.Join(words, &quot; &quot;)
+}</code></pre>
+
       <h3 class="sub">Code structure</h3>
       <p class="section-intro">Seven Go files. Each rule is a small function, grouped into files by responsibility. <code>main</code> only calls <code>run(args)</code>, which returns an error instead of exiting, so the tests can run the whole program directly.</p>
       <div class="table-wrap">
@@ -168,7 +196,7 @@
           <tbody>
             <tr><td data-label="File"><code>main.go</code></td><td data-label="Responsibility">Entry point: checks arguments, reads the input file, writes the output file, reports errors</td><td data-label="Key functions"><code>main</code> <code>run</code></td></tr>
             <tr><td data-label="File"><code>process.go</code></td><td data-label="Responsibility">Splits text into lines and runs the rules on each line in order</td><td data-label="Key functions"><code>processText</code> <code>processLine</code></td></tr>
-            <tr><td data-label="File"><code>modifiers.go</code></td><td data-label="Responsibility">Recognises and applies <code>(hex)</code>, <code>(bin)</code>, <code>(up)</code>, <code>(low)</code>, <code>(cap)</code> and their counted forms</td><td data-label="Key functions"><code>applyModifiers</code> <code>parseModifier</code> <code>changePreviousWords</code> <code>convertToDecimal</code> <code>capitalize</code></td></tr>
+            <tr><td data-label="File"><code>modifiers.go</code></td><td data-label="Responsibility">Recognises and applies <code>(hex)</code>, <code>(bin)</code>, <code>(up)</code>, <code>(low)</code>, <code>(cap)</code> and their counted forms</td><td data-label="Key functions"><code>applyModifiers</code> <code>parseModifier</code> <code>changePreviousWords</code> <code>transformWord</code> <code>convertToDecimal</code> <code>capitalize</code> <code>isWord</code></td></tr>
             <tr><td data-label="File"><code>articles.go</code></td><td data-label="Responsibility">Changes <code>a</code> to <code>an</code></td><td data-label="Key functions"><code>fixArticles</code> <code>startsWithVowelOrH</code></td></tr>
             <tr><td data-label="File"><code>punctuation.go</code></td><td data-label="Responsibility">Attaches punctuation and keeps groups together</td><td data-label="Key functions"><code>fixPunctuation</code> <code>splitLeadingPunctuation</code></td></tr>
             <tr><td data-label="File"><code>quotes.go</code></td><td data-label="Responsibility">Pairs quote marks and attaches them to the words inside</td><td data-label="Key functions"><code>fixQuotes</code> <code>isQuoteMark</code></td></tr>
@@ -212,8 +240,10 @@
           checked by a single loop. They cover every example from the brief plus edge cases found
           while testing, such as an empty file, extra spaces, counts larger than the words
           available, invalid numbers, mixed punctuation like <code>?!</code> and two quoted
-          phrases on one line. Code is formatted with <code>gofmt</code> and checked with
-          <code>go vet</code>.
+          phrases on one line. <code>go test -cover</code> reports 95% of statements covered:
+          the only lines no test runs are <code>main</code> itself, which just calls
+          <code>run</code>, and two defensive fallbacks that valid input cannot reach. Code is
+          formatted with <code>gofmt</code> and checked with <code>go vet</code>.
         </p>
         <p>
           The project is graded by peer auditors. Before the audit, I ran the brief's four usage

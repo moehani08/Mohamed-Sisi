@@ -1385,3 +1385,84 @@ td[data-label="Key functions"] code, td[data-label="الدوال الرئيسي�
 @media (max-width: 46rem){
   .table--stack td code{ display:inline-block; }
 }
+
+/* ASCII-art output: shown exactly, scrolls sideways on narrow screens */
+.ascii-out{
+  margin:0 0 1.1rem;
+  max-width:40rem;
+  padding:.9rem 1rem;
+  border:1px solid var(--rule);
+  background:var(--paper);
+  color:var(--ink);
+  font-family:ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  font-size:.86rem;
+  line-height:1.2;
+  white-space:pre;
+  overflow-x:auto;
+  direction:ltr;
+  text-align:left;
+}
+.project__example + .ascii-out{ margin-top:-1.1rem; border-top:0; }
+
+/* Results strip: three headline numbers per project */
+.stats{
+  list-style:none;
+  display:grid;
+  grid-template-columns:repeat(3, minmax(0,1fr));
+  max-width:40rem;
+  margin:0 0 1.6rem;
+  padding:0;
+  border-top:2px solid var(--brass);
+  border-bottom:1px solid var(--rule);
+}
+.stats li{ padding:.9rem 1rem .9rem 0; }
+.stats li + li{ padding-inline-start:1rem; border-inline-start:1px solid var(--rule); }
+.stats b{
+  display:block;
+  font-family:var(--serif);
+  font-weight:400;
+  font-size:1.9rem;
+  line-height:1.1;
+  color:var(--brass);
+  text-align:start;
+}
+.stats span{
+  display:block;
+  margin-top:.25rem;
+  font-family:var(--sans);
+  font-size:.8rem;
+  line-height:1.35;
+  color:var(--ink-soft);
+}
+.stats--card{ margin:1rem 0 1.1rem; }
+.stats--card b{ font-size:1.5rem; }
+.glance{ padding-top:.5rem; }
+.glance .checks{ max-width:40rem; }
+@media (max-width: 30rem){
+  .stats b{ font-size:1.5rem; }
+  .stats li{ padding-inline-end:.5rem; }
+  .stats li + li{ padding-inline-start:.6rem; }
+}
+
+/* Code sample: real source, shown as written */
+.code-sample{
+  margin:0 0 1.8rem;
+  max-width:40rem;
+  padding:1rem 1.1rem;
+  border:1px solid var(--rule);
+  border-inline-start:3px solid var(--brass);
+  background:var(--paper);
+  overflow-x:auto;
+  direction:ltr;
+  text-align:left;
+  font-size:.84rem;
+  line-height:1.5;
+}
+.code-sample code{
+  display:block;
+  font-family:ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  font-size:.84rem;
+  line-height:1.55;
+  color:var(--ink);
+  white-space:pre;
+}

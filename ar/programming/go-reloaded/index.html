@@ -49,6 +49,7 @@
       </span>
     </a>
     <nav class="nav" aria-label="في هذه الصفحة">
+      <a href="#glance">لمحة سريعة</a>
       <a href="#overview">نظرة عامة</a>
       <a href="#build">طريقة البناء</a>
       <a href="#testing">الاختبار</a>
@@ -75,6 +76,20 @@
         <div><dt>الفريق</dt><dd>مشروع فردي</dd></div>
         <div><dt>الاختبارات</dt><dd>48 حالة، وسبع دوال اختبار</dd></div>
       </dl>
+    </div>
+  </section>
+
+  <section class="section glance" id="glance">
+    <div class="wrap">
+      <h2 class="section__head">لمحة سريعة</h2>
+      <ul class="stats" aria-label="النتائج"><li><b><bdi dir="ltr">48</bdi></b><span>حالة اختبار</span></li><li><b><bdi dir="ltr">95%</bdi></b><span>تغطية الشيفرة</span></li><li><b><bdi dir="ltr">8/8</bdi></b><span>أمثلة رسمية مطابقة تمامًا</span></li></ul>
+      <h3 class="sub">المهارات التي يظهرها المشروع</h3>
+      <ul class="checks">
+        <li><strong>معالجة النصوص والأرقام.</strong> يحلّل التعليمات المكتوبة داخل النص، ويحوّل الأرقام الست عشرية والثنائية، ويطبّق قواعد الترقيم والاقتباس وأداة التنكير.</li>
+        <li><strong>تقسيم المشكلة إلى مراحل.</strong> أربع قواعد تحرير تعمل بترتيب ثابت ومبرَّر، كل منها في ملف خاص.</li>
+        <li><strong>التفكير في الحالات الاستثنائية.</strong> حيث سكت وصف المشروع، دُوّن كل قرار مع سببه، ولا يضيع نص المستخدم أبدًا.</li>
+        <li><strong>اختبارات قائمة على جداول.</strong> 48 حالة تتحقق منها حلقة واحدة، إضافة إلى اختبارات للملفات الحقيقية ولكل مسار خطأ.</li>
+      </ul>
     </div>
   </section>
 
@@ -148,6 +163,19 @@
         <li><strong>الترقيم قبل الاقتباس،</strong> فيصبح <code dir="ltr">raincoat . '</code> أولًا <code dir="ltr">raincoat.</code> ثم <code dir="ltr">raincoat.'</code>، وهي النتيجة الصحيحة.</li>
       </ul>
 
+      <h3 class="sub">نموذج من الشيفرة</h3>
+      <p class="pipeline-note">قلب البرنامج، من الملف <code dir="ltr">process.go</code>. كل قاعدة دالة صغيرة واحدة، فتُقرأ مراحل المعالجة كلها في أسطر قليلة.</p>
+      <pre class="code-sample" dir="ltr"><code>// processLine runs every rule in order. The order matters:
+// modifiers must run first because they change and remove words.
+func processLine(line string) string {
+    words := strings.Fields(line)
+    words = applyModifiers(words)
+    words = fixArticles(words)
+    words = fixPunctuation(words)
+    words = fixQuotes(words)
+    return strings.Join(words, &quot; &quot;)
+}</code></pre>
+
       <h3 class="sub">هيكل الشيفرة</h3>
       <p class="section-intro">سبعة ملفات بلغة <span lang="en" dir="ltr">Go</span>. كل قاعدة دالة صغيرة، موزعة على ملفات بحسب المسؤولية. وتقتصر الدالة <code dir="ltr">main</code> على استدعاء <code dir="ltr">run(args)</code> التي تُرجع الخطأ بدلًا من إنهاء البرنامج، فتستطيع الاختبارات تشغيل البرنامج كاملًا مباشرة.</p>
       <div class="table-wrap">
@@ -156,7 +184,7 @@
           <tbody>
             <tr><td data-label="الملف"><code dir="ltr">main.go</code></td><td data-label="المسؤولية">نقطة البداية: التحقق من المدخلات، وقراءة ملف الإدخال، وكتابة ملف الإخراج، والإبلاغ عن الأخطاء</td><td data-label="الدوال الرئيسية"><code dir="ltr">main</code> <code dir="ltr">run</code></td></tr>
             <tr><td data-label="الملف"><code dir="ltr">process.go</code></td><td data-label="المسؤولية">تقسيم النص إلى أسطر وتشغيل القواعد على كل سطر بالترتيب</td><td data-label="الدوال الرئيسية"><code dir="ltr">processText</code> <code dir="ltr">processLine</code></td></tr>
-            <tr><td data-label="الملف"><code dir="ltr">modifiers.go</code></td><td data-label="المسؤولية">التعرّف على <code dir="ltr">(hex)</code> و<code dir="ltr">(bin)</code> و<code dir="ltr">(up)</code> و<code dir="ltr">(low)</code> و<code dir="ltr">(cap)</code> وصيغها المرقّمة وتطبيقها</td><td data-label="الدوال الرئيسية"><code dir="ltr">applyModifiers</code> <code dir="ltr">parseModifier</code> <code dir="ltr">changePreviousWords</code> <code dir="ltr">convertToDecimal</code> <code dir="ltr">capitalize</code></td></tr>
+            <tr><td data-label="الملف"><code dir="ltr">modifiers.go</code></td><td data-label="المسؤولية">التعرّف على <code dir="ltr">(hex)</code> و<code dir="ltr">(bin)</code> و<code dir="ltr">(up)</code> و<code dir="ltr">(low)</code> و<code dir="ltr">(cap)</code> وصيغها المرقّمة وتطبيقها</td><td data-label="الدوال الرئيسية"><code dir="ltr">applyModifiers</code> <code dir="ltr">parseModifier</code> <code dir="ltr">changePreviousWords</code> <code dir="ltr">transformWord</code> <code dir="ltr">convertToDecimal</code> <code dir="ltr">capitalize</code> <code dir="ltr">isWord</code></td></tr>
             <tr><td data-label="الملف"><code dir="ltr">articles.go</code></td><td data-label="المسؤولية">تحويل <code dir="ltr">a</code> إلى <code dir="ltr">an</code></td><td data-label="الدوال الرئيسية"><code dir="ltr">fixArticles</code> <code dir="ltr">startsWithVowelOrH</code></td></tr>
             <tr><td data-label="الملف"><code dir="ltr">punctuation.go</code></td><td data-label="المسؤولية">إلصاق علامات الترقيم والحفاظ على المجموعات متصلة</td><td data-label="الدوال الرئيسية"><code dir="ltr">fixPunctuation</code> <code dir="ltr">splitLeadingPunctuation</code></td></tr>
             <tr><td data-label="الملف"><code dir="ltr">quotes.go</code></td><td data-label="المسؤولية">مطابقة علامات الاقتباس وإلصاقها بالكلمات التي بداخلها</td><td data-label="الدوال الرئيسية"><code dir="ltr">fixQuotes</code> <code dir="ltr">isQuoteMark</code></td></tr>
@@ -199,8 +227,10 @@
           والاختبار الرئيسي قائم على جدول: 48 حالة، لكل منها اسم ومُدخل ومُخرج متوقع، تتحقق منها حلقة
           واحدة. وتغطي كل أمثلة وصف المشروع، إضافة إلى حالات استثنائية ظهرت أثناء الاختبار، مثل الملف
           الفارغ، والمسافات الزائدة، والعدد الأكبر من الكلمات المتاحة، والأرقام غير الصالحة، ومجموعات
-          الترقيم المختلطة مثل <code dir="ltr">?!</code>، وعبارتين مقتبستين في سطر واحد. وتُنسَّق الشيفرة
-          بأداة <code dir="ltr">gofmt</code> وتُفحص بأداة <code dir="ltr">go vet</code>.
+          الترقيم المختلطة مثل <code dir="ltr">?!</code>، وعبارتين مقتبستين في سطر واحد. ويُظهر الأمر <code dir="ltr">go test -cover</code> تغطية 95% من الشيفرة:
+          والأسطر الوحيدة التي لا يشغّلها أي اختبار هي الدالة <code dir="ltr">main</code> نفسها، التي
+          تكتفي باستدعاء <code dir="ltr">run</code>، ومساران احتياطيان لا يصل إليهما أي مُدخل صالح.
+          وتُنسَّق الشيفرة بأداة <code dir="ltr">gofmt</code> وتُفحص بأداة <code dir="ltr">go vet</code>.
         </p>
         <p>
           ويُقيَّم المشروع على يد مدققين من الزملاء. وقبل التدقيق، شغّلت يدويًا أمثلة الاستخدام الأربعة
