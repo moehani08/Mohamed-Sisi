@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ascii-art | Mohamed Hani, Programming</title>
+<meta name="description" content="ascii-art: a command-line program in Go that prints any text in large letters drawn with keyboard characters. Built by Mohamed Hani with a fellow student at 01 Talent Academy, December 2026, as project 2 of 60 in its software engineering program.">
+<meta name="author" content="Mohamed Hani">
+<link rel="canonical" href="https://mh-business.net/programming/ascii-art/">
+<link rel="alternate" hreflang="en" href="https://mh-business.net/programming/ascii-art/">
+<link rel="alternate" hreflang="ar" href="https://mh-business.net/ar/programming/ascii-art/">
+<link rel="alternate" hreflang="x-default" href="https://mh-business.net/programming/ascii-art/">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#FBFAF7">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://mh-business.net/programming/ascii-art/">
+<meta property="og:title" content="ascii-art | Mohamed Hani">
+<meta property="og:description" content="A command-line program in Go that prints any text in large letters drawn with keyboard characters.">
+<meta property="og:image" content="https://mh-business.net/mohamed-hani.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Arabic:wght@500&text=%D8%B9%D8%B1%D8%A8%D9%8A&family=Spectral:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareSourceCode",
+  "name": "ascii-art",
+  "description": "A command-line program in Go that prints any text in large letters drawn with keyboard characters.",
+  "programmingLanguage": "Go",
+  "author": { "@id": "https://mh-business.net/#mohamed-hani" },
+  "dateCreated": "2026-12",
+  "url": "https://mh-business.net/programming/ascii-art/"
+}
+</script>
+</head>
+<body class="realm-code">
+
+<a class="skip" href="#main">Skip to content</a>
+
+<nav class="realm" aria-label="Site sections">
+  <div class="wrap realm__inner">
+    <a class="realm__home" href="/">Mohamed Hani</a>
+    <ul class="realm__list">
+      <li><a href="/services/">Financial services</a></li>
+      <li><a href="/programming/" aria-current="page">Programming</a></li>
+      <li><a href="/cv/">CV</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="masthead">
+  <div class="wrap masthead__inner">
+    <a class="wordmark" href="/programming/">
+      <span class="monogram" aria-hidden="true"><b>M</b><i>H</i></span>
+      <span class="wordmark__text">
+        <span class="wordmark__name">Mohamed Hani</span>
+        <span class="wordmark__sub">Programming</span>
+      </span>
+    </a>
+    <nav class="nav" aria-label="On this page">
+      <a href="#glance">At a glance</a>
+      <a href="#overview">Overview</a>
+      <a href="#build">How it's built</a>
+      <a href="#testing">Testing</a>
+      <a class="lang" href="/ar/programming/ascii-art/" hreflang="ar" lang="ar">عربي</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="case-head">
+    <div class="wrap">
+      <a class="case-back" href="/programming/#projects">All projects</a>
+      <h1 class="case-title">ascii-art</h1>
+      <p class="case-sum">
+        A command-line program in Go that takes a text and prints it in large letters, drawn
+        with ordinary keyboard characters and assembled from a file of character drawings.
+      </p>
+      <dl class="facts">
+        <div><dt>Type</dt><dd>Command-line tool</dd></div>
+        <div><dt>Language</dt><dd>Go, standard library only</dd></div>
+        <div><dt>Built at</dt><dd>01&nbsp;Talent Academy, project 2 of 60</dd></div>
+        <div><dt>Date</dt><dd>December 2026</dd></div>
+        <div><dt>Team</dt><dd>Team of two</dd></div>
+        <div><dt>Tests</dt><dd>9 test functions, 100% code coverage</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="section glance" id="glance">
+    <div class="wrap">
+      <h2 class="section__head">At a glance</h2>
+      <ul class="stats" aria-label="Results"><li><b><bdi dir="ltr">9</bdi></b><span>test functions</span></li><li><b><bdi dir="ltr">100%</bdi></b><span>code coverage</span></li><li><b><bdi dir="ltr">10/10</bdi></b><span>brief examples matched exactly</span></li></ul>
+      <h3 class="sub">Skills this project shows</h3>
+      <ul class="checks">
+        <li><strong>Reading and validating files.</strong> Loads an 855-line banner file and refuses an incomplete one before using it.</li>
+        <li><strong>Choosing the right data structure.</strong> A map from each character to its drawing makes lookup direct and catches missing characters.</li>
+        <li><strong>Defensive error handling.</strong> Checks every character before drawing, so the output is all or nothing, with clear errors and exit code 1.</li>
+        <li><strong>Testable design.</strong> Logic is kept out of <code>main</code>, so tests reach every line, including the real program's exit code.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section--tint" id="overview">
+    <div class="wrap">
+      <h2 class="section__head">Overview</h2>
+      <div class="prose">
+        <p>
+          The task was to print any text in large letters. The school provides a banner file
+          that holds a drawing of every printable keyboard character, from the space to
+          <code>~</code>: 95 drawings, each 8 lines tall. The program looks up the drawing of
+          each character in the text and places them side by side.
+        </p>
+        <p>
+          It handles letters, numbers, spaces and special characters, and <code>\n</code> in the
+          text starts a new line of large letters. It runs from the terminal with the text as its
+          only argument:
+        </p>
+      </div>
+      <div class="project__example">
+        <p><span>Run</span><code>go run . "Hi"</code></p>
+      </div>
+      <pre class="ascii-out" dir="ltr" aria-label="Hi drawn in large ASCII letters"> _    _   _
+| |  | | (_)
+| |__| |  _
+|  __  | | |
+| |  | | | |
+|_|  |_| |_|</pre>
+    </div>
+  </section>
+
+  <section class="section" id="handles">
+    <div class="wrap">
+      <h2 class="section__head">What it handles</h2>
+      <div class="table-wrap">
+        <table class="table table--stack">
+          <thead><tr><th scope="col">Input</th><th scope="col">What it shows</th><th scope="col">Result</th></tr></thead>
+          <tbody>
+            <tr><td data-label="Input"><code>"HeLlO"</code></td><td data-label="What it shows">Upper and lower case</td><td data-label="Result">Each letter in its own large form</td></tr>
+            <tr><td data-label="Input"><code>"1Hello 2There"</code></td><td data-label="What it shows">Numbers and spaces</td><td data-label="Result">Digits and gaps drawn at full height</td></tr>
+            <tr><td data-label="Input"><code>"{Hello There}"</code></td><td data-label="What it shows">Special characters</td><td data-label="Result">Braces drawn like any other character</td></tr>
+            <tr><td data-label="Input"><code>"Hello\nThere"</code></td><td data-label="What it shows">A new line</td><td data-label="Result">Two lines of large letters</td></tr>
+            <tr><td data-label="Input"><code>"Hello\n\nThere"</code></td><td data-label="What it shows">An empty line</td><td data-label="Result">A blank line between the two words</td></tr>
+            <tr><td data-label="Input"><code>""</code> and <code>"\n"</code></td><td data-label="What it shows">Empty input</td><td data-label="Result">Nothing, and one empty line</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tint" id="build">
+    <div class="wrap">
+      <h2 class="section__head">How it's built</h2>
+
+      <h3 class="sub">Processing pipeline</h3>
+      <ol class="pipeline">
+        <li>Check argument<small>Exactly one text</small></li>
+        <li>Read banner file<small><code>os.ReadFile</code></small></li>
+        <li>Clean and split<small>Remove <code>\r</code>, 855 lines</small></li>
+        <li>Build lookup table<small>95 characters, 8 lines each</small></li>
+        <li class="is-rule">Split text at <code>\n</code><small>One piece per output line</small></li>
+        <li class="is-rule">Check characters<small>All or nothing</small></li>
+        <li class="is-rule">Draw row by row<small>8 rows per line</small></li>
+        <li>Print<small><code>fmt.Print</code></small></li>
+      </ol>
+      <p class="pipeline-note">Steps 5 to 7 turn the text into the drawing.</p>
+
+      <h3 class="sub">The key ideas</h3>
+      <ul class="checks">
+        <li><strong>Row by row, not letter by letter.</strong> A terminal prints from top to bottom, so the program cannot print one letter and then go back up for the next. It builds the top row of every letter first, then the second row, and so on for all 8 rows.</li>
+        <li><strong>Finding a character in the file.</strong> Each character takes 9 lines, an empty line then its 8-line drawing, in ASCII order from the space. The drawing of character <i>c</i> therefore starts at line (<i>c</i>&nbsp;&minus;&nbsp;32)&nbsp;&times;&nbsp;9&nbsp;+&nbsp;1. For <code>H</code> (72) that is 361.</li>
+        <li><strong>A lookup table.</strong> The banner is read once into a map from each character to its 8 lines, so the drawing code never needs to know how the file is laid out, and a missing character is detected directly.</li>
+      </ul>
+
+      <h3 class="sub">Code sample</h3>
+      <p class="pipeline-note">The drawing step, from <code>art.go</code>. The first loop checks every character before anything is drawn; the second builds the output one row at a time, taking that row from each character in turn.</p>
+      <pre class="code-sample" dir="ltr"><code>// renderLine draws one line of text: 8 rows, each made of the same row of every character.
+func renderLine(line string, font map[rune][]string) (string, error) {
+    for _, char := range line {
+        if _, ok := font[char]; !ok {
+            return "", fmt.Errorf("unsupported character: %q", char)
+        }
+    }
+
+    var result strings.Builder
+    for row := 0; row &lt; charHeight; row++ {
+        for _, char := range line {
+            result.WriteString(font[char][row])
+        }
+        result.WriteString("\n")
+    }
+    return result.String(), nil
+}</code></pre>
+
+      <h3 class="sub">Code structure</h3>
+      <p class="pipeline-note">Four Go files, each with one job. <code>main</code> only calls <code>run(args)</code>, which returns the drawing and an error instead of exiting, so the tests can run the whole program directly. <code>loadBanner</code> takes the file name as input, so the same code can load the other two banner styles in the next project.</p>
+      <div class="table-wrap">
+        <table class="table table--stack">
+          <thead><tr><th scope="col">File</th><th scope="col">Responsibility</th><th scope="col">Key functions</th></tr></thead>
+          <tbody>
+            <tr><td data-label="File"><code>main.go</code></td><td data-label="Responsibility">Entry point: checks the argument, loads the banner, prints the drawing or the error</td><td data-label="Key functions"><code>main</code> <code>run</code></td></tr>
+            <tr><td data-label="File"><code>banner.go</code></td><td data-label="Responsibility">Reads a banner file and builds the lookup table, refusing a file that is incomplete</td><td data-label="Key functions"><code>loadBanner</code></td></tr>
+            <tr><td data-label="File"><code>art.go</code></td><td data-label="Responsibility">Splits the text at <code>\n</code> and draws each line row by row</td><td data-label="Key functions"><code>renderText</code> <code>renderLine</code> <code>onlyEmpty</code></td></tr>
+            <tr><td data-label="File"><code>main_test.go</code></td><td data-label="Responsibility">Unit tests</td><td data-label="Key functions">9 test functions</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="decisions">
+    <div class="wrap">
+      <h2 class="section__head">Design decisions</h2>
+      <p class="section-intro">The brief did not cover every situation. Where it was silent, we chose behaviour that tells the user clearly what went wrong and never prints a half-finished drawing.</p>
+      <div class="table-wrap">
+        <table class="table table--stack">
+          <thead><tr><th scope="col">Situation</th><th scope="col">Behaviour</th><th scope="col">Reason</th></tr></thead>
+          <tbody>
+            <tr><td data-label="Situation">No text, or more than one</td><td data-label="Behaviour">Usage message, exit code 1</td><td data-label="Reason">Every example in the brief has exactly one text</td></tr>
+            <tr><td data-label="Situation">A character the banner lacks, such as <code>é</code> or a tab</td><td data-label="Behaviour">Clear error, nothing drawn</td><td data-label="Reason">Drawing half the text would hide the problem</td></tr>
+            <tr><td data-label="Situation">Text made only of <code>\n</code></td><td data-label="Behaviour">One empty line for each <code>\n</code></td><td data-label="Reason">Matches the brief, where <code>"\n"</code> prints one empty line</td></tr>
+            <tr><td data-label="Situation">A real line break inside the quotes</td><td data-label="Behaviour">Works like <code>\n</code></td><td data-label="Reason">The user clearly wants a new line</td></tr>
+            <tr><td data-label="Situation">A backslash on its own, as in <code>a\b</code></td><td data-label="Behaviour">Drawn as a backslash</td><td data-label="Reason">Only a backslash followed by <code>n</code> means a new line</td></tr>
+            <tr><td data-label="Situation">Windows line endings in the banner file</td><td data-label="Behaviour">Removed when the file is read</td><td data-label="Reason">Otherwise every row would carry a hidden character and the drawing would break</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tint" id="testing">
+    <div class="wrap">
+      <h2 class="section__head">Testing and error handling</h2>
+      <div class="prose">
+        <p>
+          The tests live in <code>main_test.go</code> and run with <code>go test</code>. Nine
+          test functions together run every line of the program: <code>go test -cover</code>
+          reports 100% coverage. Expected drawings are copied from the brief itself, not
+          retyped. Code is formatted with <code>gofmt</code> and checked with <code>go vet</code>.
+        </p>
+        <p>
+          The real program was also run on all ten usage examples from the brief: every one of
+          the 83 output lines matches the expected drawing, character for character.
+        </p>
+      </div>
+      <div class="table-wrap">
+        <table class="table table--stack">
+          <thead><tr><th scope="col">Test</th><th scope="col">What it proves</th></tr></thead>
+          <tbody>
+            <tr><td data-label="Test"><code>TestSubjectExamples</code></td><td data-label="What it proves">All ten examples from the brief, from empty text to two lines of words</td></tr>
+            <tr><td data-label="Test"><code>TestMainPrintsExactly</code></td><td data-label="What it proves">The real program prints exactly the drawing, with no extra empty line</td></tr>
+            <tr><td data-label="Test"><code>TestEdgeCases</code></td><td data-label="What it proves">Only line breaks, a real line break, a line break at the start, and a space on its own</td></tr>
+            <tr><td data-label="Test"><code>TestUnsupportedCharacter</code></td><td data-label="What it proves">An unknown character gives a clear error and nothing is printed, even when it is on the second line</td></tr>
+            <tr><td data-label="Test"><code>TestUsageMessageText</code>, <code>TestMainErrorPath</code></td><td data-label="What it proves">A wrong number of arguments gives the exact usage message on the error output and exit code 1</td></tr>
+            <tr><td data-label="Test"><code>TestLoadBanner</code></td><td data-label="What it proves">All three banner files load: 95 characters, 8 lines each, equal widths, no hidden characters</td></tr>
+            <tr><td data-label="Test"><code>TestLoadBannerErrors</code>, <code>TestRunWithoutBanner</code></td><td data-label="What it proves">A missing banner file, or one just a single line short, gives a clear error instead of a crash</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h3 class="sub">Errors are reported clearly, with exit code 1</h3>
+      <ul class="checks">
+        <li>Wrong number of arguments: prints <code>usage: go run . "&lt;text&gt;"</code></li>
+        <li>Character not in the banner: prints <code>unsupported character: 'é'</code>, naming the character</li>
+        <li>Banner file missing: prints <code>cannot read banner file</code> with the reason</li>
+        <li>Banner file too short: prints <code>banner file is incomplete</code></li>
+        <li>Errors go to the error output, so a pipe such as <code>| cat -e</code> only ever receives drawings</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" id="notes">
+    <div class="wrap">
+      <h2 class="section__head">Notes</h2>
+      <ul class="checks">
+        <li>Uses only Go's standard library: <code>os</code>, <code>strings</code>, <code>errors</code> and <code>fmt</code>.</li>
+        <li>The first of the ascii-art family. Later projects reuse this drawing code to choose the banner style, write to a file, align and colour the text, read a drawing back into text, and serve it through a web page.</li>
+        <li>Built in a team of two at 01&nbsp;Talent Academy.</li>
+        <li>Version control with Git, committing at each working milestone.</li>
+        <li>The source code is hosted on 01&nbsp;Talent Academy's Git server.</li>
+      </ul>
+      <div class="case-next">
+        <a class="btn" href="/programming/#projects">All projects</a>
+        <a class="btn btn--quiet" href="mailto:mohamed.hani@mh-business.net?subject=ascii-art">Ask about this project</a>
+        <a class="btn btn--quiet" href="/programming/go-reloaded/">Previous project: go-reloaded</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot__inner">
+    <p>Mohamed Hani, Cairo</p>
+    <p><a href="mailto:mohamed.hani@mh-business.net">mohamed.hani@mh-business.net</a></p>
+  </div>
+</footer>
+
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "4f0756c437364f05b1e5e710a22f9daf"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

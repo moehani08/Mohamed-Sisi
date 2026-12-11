@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ascii-art | محمد هاني، البرمجة</title>
+<meta name="description" content="ascii-art: برنامج بلغة Go يعمل من سطر الأوامر ويطبع أي نص بحروف كبيرة مرسومة برموز لوحة المفاتيح. مشروع لمحمد هاني وزميل في أكاديمية 01 Talent، ديسمبر 2026.">
+<meta name="author" content="Mohamed Hani">
+<link rel="canonical" href="https://mh-business.net/ar/programming/ascii-art/">
+<link rel="alternate" hreflang="en" href="https://mh-business.net/programming/ascii-art/">
+<link rel="alternate" hreflang="ar" href="https://mh-business.net/ar/programming/ascii-art/">
+<link rel="alternate" hreflang="x-default" href="https://mh-business.net/programming/ascii-art/">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#FBFAF7">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://mh-business.net/ar/programming/ascii-art/">
+<meta property="og:title" content="ascii-art | محمد هاني">
+<meta property="og:description" content="برنامج بلغة Go يعمل من سطر الأوامر ويطبع أي نص بحروف كبيرة مرسومة برموز لوحة المفاتيح.">
+<meta property="og:image" content="https://mh-business.net/mohamed-hani.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Noto+Naskh+Arabic:wght@400;500;600&family=Spectral:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body class="realm-code">
+
+<a class="skip" href="#main">انتقل إلى المحتوى</a>
+
+<nav class="realm" aria-label="أقسام الموقع">
+  <div class="wrap realm__inner">
+    <a class="realm__home" href="/ar/">محمد هاني</a>
+    <ul class="realm__list">
+      <li><a href="/ar/services/">الخدمات المالية</a></li>
+      <li><a href="/ar/programming/" aria-current="page">البرمجة</a></li>
+      <li><a href="/ar/cv/">السيرة الذاتية</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="masthead">
+  <div class="wrap masthead__inner">
+    <a class="wordmark" href="/ar/programming/">
+      <span class="monogram" aria-hidden="true"><b>M</b><i>H</i></span>
+      <span class="wordmark__text">
+        <span class="wordmark__name">محمد هاني</span>
+        <span class="wordmark__sub">البرمجة</span>
+      </span>
+    </a>
+    <nav class="nav" aria-label="في هذه الصفحة">
+      <a href="#glance">لمحة سريعة</a>
+      <a href="#overview">نظرة عامة</a>
+      <a href="#build">طريقة البناء</a>
+      <a href="#testing">الاختبار</a>
+      <a class="lang" href="/programming/ascii-art/" hreflang="en" lang="en">English</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="case-head">
+    <div class="wrap">
+      <a class="case-back" href="/ar/programming/#projects">كل المشروعات</a>
+      <h1 class="case-title"><span lang="en" dir="ltr">ascii-art</span></h1>
+      <p class="case-sum">
+        برنامج بلغة <span lang="en" dir="ltr">Go</span> يعمل من سطر الأوامر: يأخذ نصًا ويطبعه بحروف كبيرة مرسومة برموز لوحة
+        المفاتيح العادية، مجمَّعة من ملف يضم رسم كل حرف.
+      </p>
+      <dl class="facts">
+        <div><dt>النوع</dt><dd>أداة سطر أوامر</dd></div>
+        <div><dt>اللغة</dt><dd><span lang="en" dir="ltr">Go</span>، بالمكتبة القياسية فقط</dd></div>
+        <div><dt>مكان التنفيذ</dt><dd>أكاديمية <span lang="en" dir="ltr">01&nbsp;Talent</span>، المشروع 2 من 60</dd></div>
+        <div><dt>التاريخ</dt><dd>ديسمبر 2026</dd></div>
+        <div><dt>الفريق</dt><dd>فريق من شخصين</dd></div>
+        <div><dt>الاختبارات</dt><dd>تسع دوال اختبار، وتغطية 100% للشيفرة</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="section glance" id="glance">
+    <div class="wrap">
+      <h2 class="section__head">لمحة سريعة</h2>
+      <ul class="stats" aria-label="النتائج"><li><b><bdi dir="ltr">9</bdi></b><span>دوال اختبار</span></li><li><b><bdi dir="ltr">100%</bdi></b><span>تغطية الشيفرة</span></li><li><b><bdi dir="ltr">10/10</bdi></b><span>أمثلة من وصف المشروع مطابقة تمامًا</span></li></ul>
+      <h3 class="sub">المهارات التي يظهرها المشروع</h3>
+      <ul class="checks">
+        <li><strong>قراءة الملفات والتحقق منها.</strong> يحمّل ملف رسوم من 855 سطرًا ويرفض الملف الناقص قبل استخدامه.</li>
+        <li><strong>اختيار بنية البيانات المناسبة.</strong> خريطة تربط كل حرف برسمه تجعل البحث مباشرًا وتكشف الحروف غير الموجودة.</li>
+        <li><strong>معالجة دفاعية للأخطاء.</strong> يفحص كل الحروف قبل الرسم، فإما رسم كامل أو لا شيء، مع رسائل خطأ واضحة ورمز خروج 1.</li>
+        <li><strong>تصميم قابل للاختبار.</strong> المنطق منفصل عن <code dir="ltr">main</code>، فتصل الاختبارات إلى كل سطر، بما فيه رمز خروج البرنامج الحقيقي.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section--tint" id="overview">
+    <div class="wrap">
+      <h2 class="section__head">نظرة عامة</h2>
+      <div class="prose">
+        <p>
+          كانت المهمة طباعة أي نص بحروف كبيرة. توفّر الأكاديمية ملف رسوم يضم رسمًا لكل رمز قابل
+          للطباعة على لوحة المفاتيح، من المسافة إلى <code dir="ltr">~</code>: 95 رسمًا، طول كل منها 8 أسطر. يبحث
+          البرنامج عن رسم كل حرف في النص ويضع الرسوم جنبًا إلى جنب.
+        </p>
+        <p>
+          يتعامل البرنامج مع الحروف والأرقام والمسافات والرموز الخاصة، ويبدأ <code dir="ltr">\n</code> داخل النص
+          سطرًا جديدًا من الحروف الكبيرة. ويعمل من الطرفية والنص هو مدخله الوحيد:
+        </p>
+      </div>
+      <div class="project__example" dir="ltr">
+        <p><span>Run</span><code>go run . "Hi"</code></p>
+      </div>
+      <pre class="ascii-out" dir="ltr" aria-label="Hi drawn in large ASCII letters"> _    _   _
+| |  | | (_)
+| |__| |  _
+|  __  | | |
+| |  | | | |
+|_|  |_| |_|</pre>
+    </div>
+  </section>
+
+  <section class="section" id="handles">
+    <div class="wrap">
+      <h2 class="section__head">ما يتعامل معه</h2>
+      <div class="table-wrap">
+        <table class="table table--stack">
+          <thead><tr><th scope="col">المُدخل</th><th scope="col">ما يوضحه</th><th scope="col">النتيجة</th></tr></thead>
+          <tbody>
+            <tr><td data-label="المُدخل"><code dir="ltr">"HeLlO"</code></td><td data-label="ما يوضحه">الحروف الكبيرة والصغيرة</td><td data-label="النتيجة">كل حرف برسمه الخاص</td></tr>
+            <tr><td data-label="المُدخل"><code dir="ltr">"1Hello 2There"</code></td><td data-label="ما يوضحه">الأرقام والمسافات</td><td data-label="النتيجة">الأرقام والفراغات مرسومة بالطول الكامل</td></tr>
+            <tr><td data-label="المُدخل"><code dir="ltr">"{Hello There}"</code></td><td data-label="ما يوضحه">الرموز الخاصة</td><td data-label="النتيجة">الأقواس مرسومة مثل أي حرف آخر</td></tr>
+            <tr><td data-label="المُدخل"><code dir="ltr">"Hello\nThere"</code></td><td data-label="ما يوضحه">سطر جديد</td><td data-label="النتيجة">سطران من الحروف الكبيرة</td></tr>
+            <tr><td data-label="المُدخل"><code dir="ltr">"Hello\n\nThere"</code></td><td data-label="ما يوضحه">سطر فارغ</td><td data-label="النتيجة">سطر فارغ بين الكلمتين</td></tr>
+            <tr><td data-label="المُدخل"><code dir="ltr">""</code> و<code dir="ltr">"\n"</code></td><td data-label="ما يوضحه">مُدخل فارغ</td><td data-label="النتيجة">لا شيء، ثم سطر فارغ واحد</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tint" id="build">
+    <div class="wrap">
+      <h2 class="section__head">طريقة البناء</h2>
+
+      <h3 class="sub">مراحل المعالجة</h3>
+      <ol class="pipeline">
+        <li>التحقق من المُدخل<small>نص واحد بالضبط</small></li>
+        <li>قراءة ملف الرسوم<small><code dir="ltr">os.ReadFile</code></small></li>
+        <li>التنظيف والتقسيم<small>حذف <code dir="ltr">\r</code>، و855 سطرًا</small></li>
+        <li>بناء جدول البحث<small>95 حرفًا، لكل منها 8 أسطر</small></li>
+        <li class="is-rule">تقسيم النص عند <code dir="ltr">\n</code><small>جزء لكل سطر في الناتج</small></li>
+        <li class="is-rule">فحص الحروف<small>كل شيء أو لا شيء</small></li>
+        <li class="is-rule">الرسم صفًا بصف<small>8 صفوف لكل سطر</small></li>
+        <li>الطباعة<small><code dir="ltr">fmt.Print</code></small></li>
+      </ol>
+      <p class="pipeline-note">المراحل من 5 إلى 7 تحوّل النص إلى رسم.</p>
+
+      <h3 class="sub">الأفكار الأساسية</h3>
+      <ul class="checks">
+        <li><strong>صفًا بصف لا حرفًا بحرف.</strong> تطبع الطرفية من الأعلى إلى الأسفل، فلا يمكن للبرنامج أن يطبع حرفًا ثم يعود إلى الأعلى ليطبع الذي يليه. لذلك يبني الصف العلوي من كل الحروف أولًا، ثم الصف الثاني، وهكذا حتى الصفوف الثمانية.</li>
+        <li><strong>إيجاد الحرف في الملف.</strong> يشغل كل حرف 9 أسطر: سطرًا فارغًا ثم رسمه في 8 أسطر، بترتيب جدول <span lang="en" dir="ltr">ASCII</span> بدءًا من المسافة. لذا يبدأ رسم الحرف <i>c</i> عند السطر <span dir="ltr">(<i>c</i>&nbsp;&minus;&nbsp;32)&nbsp;&times;&nbsp;9&nbsp;+&nbsp;1</span>، وهو 361 للحرف <code dir="ltr">H</code> (رقمه 72).</li>
+        <li><strong>جدول بحث.</strong> يُقرأ ملف الرسوم مرة واحدة في خريطة تربط كل حرف بأسطره الثمانية، فلا تحتاج شيفرة الرسم إلى معرفة ترتيب الملف، ويُكتشف الحرف غير الموجود مباشرة.</li>
+      </ul>
+
+      <h3 class="sub">نموذج من الشيفرة</h3>
+      <p class="pipeline-note">مرحلة الرسم، من الملف <code dir="ltr">art.go</code>. تفحص الحلقة الأولى كل الحروف قبل رسم أي شيء، وتبني الثانية الناتج صفًا بصف، فتأخذ ذلك الصف من كل حرف بالترتيب.</p>
+      <pre class="code-sample" dir="ltr"><code>// renderLine draws one line of text: 8 rows, each made of the same row of every character.
+func renderLine(line string, font map[rune][]string) (string, error) {
+    for _, char := range line {
+        if _, ok := font[char]; !ok {
+            return "", fmt.Errorf("unsupported character: %q", char)
+        }
+    }
+
+    var result strings.Builder
+    for row := 0; row &lt; charHeight; row++ {
+        for _, char := range line {
+            result.WriteString(font[char][row])
+        }
+        result.WriteString("\n")
+    }
+    return result.String(), nil
+}</code></pre>
+
+      <h3 class="sub">هيكل الشيفرة</h3>
+      <p class="pipeline-note">أربعة ملفات <span lang="en" dir="ltr">Go</span>، لكل منها مهمة واحدة. لا تفعل <code dir="ltr">main</code> سوى استدعاء <code dir="ltr">run(args)</code>، التي تعيد الرسم وخطأً بدلًا من إنهاء البرنامج، فتستطيع الاختبارات تشغيل البرنامج كله مباشرة. وتأخذ <code dir="ltr">loadBanner</code> اسم الملف مُدخلًا، فتستطيع الشيفرة نفسها تحميل نمطي الرسم الآخرين في المشروع التالي.</p>
+      <div class="table-wrap">
+        <table class="table table--stack">
+          <thead><tr><th scope="col">الملف</th><th scope="col">المسؤولية</th><th scope="col">الدوال الرئيسية</th></tr></thead>
+          <tbody>
+            <tr><td data-label="الملف"><code dir="ltr">main.go</code></td><td data-label="المسؤولية">نقطة البداية: يتحقق من المُدخل، ويحمّل ملف الرسوم، ويطبع الرسم أو الخطأ</td><td data-label="الدوال الرئيسية"><code dir="ltr">main</code> <code dir="ltr">run</code></td></tr>
+            <tr><td data-label="الملف"><code dir="ltr">banner.go</code></td><td data-label="المسؤولية">يقرأ ملف الرسوم ويبني جدول البحث، ويرفض الملف الناقص</td><td data-label="الدوال الرئيسية"><code dir="ltr">loadBanner</code></td></tr>
+            <tr><td data-label="الملف"><code dir="ltr">art.go</code></td><td data-label="المسؤولية">يقسّم النص عند <code dir="ltr">\n</code> ويرسم كل سطر صفًا بصف</td><td data-label="الدوال الرئيسية"><code dir="ltr">renderText</code> <code dir="ltr">renderLine</code> <code dir="ltr">onlyEmpty</code></td></tr>
+            <tr><td data-label="الملف"><code dir="ltr">main_test.go</code></td><td data-label="المسؤولية">اختبارات الوحدة</td><td data-label="الدوال الرئيسية">تسع دوال اختبار</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="decisions">
+    <div class="wrap">
+      <h2 class="section__head">قرارات التصميم</h2>
+      <p class="section-intro">لم يغطِّ وصف المشروع كل الحالات. وحيث سكت، اخترنا سلوكًا يخبر المستخدم بوضوح بما حدث، ولا يطبع رسمًا ناقصًا أبدًا.</p>
+      <div class="table-wrap">
+        <table class="table table--stack">
+          <thead><tr><th scope="col">الحالة</th><th scope="col">السلوك</th><th scope="col">السبب</th></tr></thead>
+          <tbody>
+            <tr><td data-label="الحالة">لا يوجد نص، أو أكثر من نص</td><td data-label="السلوك">رسالة الاستخدام، ورمز خروج 1</td><td data-label="السبب">كل أمثلة وصف المشروع فيها نص واحد بالضبط</td></tr>
+            <tr><td data-label="الحالة">حرف ليس في ملف الرسوم، مثل <code dir="ltr">é</code> أو مسافة الجدولة</td><td data-label="السلوك">رسالة خطأ واضحة، ولا يُرسم شيء</td><td data-label="السبب">رسم نصف النص يخفي المشكلة</td></tr>
+            <tr><td data-label="الحالة">نص مكوَّن من <code dir="ltr">\n</code> فقط</td><td data-label="السلوك">سطر فارغ لكل <code dir="ltr">\n</code></td><td data-label="السبب">يوافق وصف المشروع، حيث يطبع <code dir="ltr">"\n"</code> سطرًا فارغًا واحدًا</td></tr>
+            <tr><td data-label="الحالة">فاصل أسطر حقيقي داخل علامتي التنصيص</td><td data-label="السلوك">يعمل مثل <code dir="ltr">\n</code></td><td data-label="السبب">المستخدم يريد سطرًا جديدًا بوضوح</td></tr>
+            <tr><td data-label="الحالة">شرطة مائلة عكسية وحدها، كما في <code dir="ltr">a\b</code></td><td data-label="السلوك">تُرسم شرطة مائلة عكسية</td><td data-label="السبب">لا يعني السطر الجديد إلا شرطة يليها الحرف <code dir="ltr">n</code></td></tr>
+            <tr><td data-label="الحالة">نهايات أسطر ويندوز في ملف الرسوم</td><td data-label="السلوك">تُحذف عند قراءة الملف</td><td data-label="السبب">وإلا حمل كل صف رمزًا خفيًا وتشوّه الرسم</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tint" id="testing">
+    <div class="wrap">
+      <h2 class="section__head">الاختبار ومعالجة الأخطاء</h2>
+      <div class="prose">
+        <p>
+          توجد الاختبارات في <code dir="ltr">main_test.go</code> وتُشغَّل بالأمر <code dir="ltr">go test</code>. وتشغّل دوال
+          الاختبار التسع معًا كل سطر في البرنامج: يُظهر الأمر <code dir="ltr">go test -cover</code> تغطية 100%.
+          والرسوم المتوقعة منسوخة من وصف المشروع نفسه لا مكتوبة من جديد. وتُنسَّق الشيفرة بأداة
+          <code dir="ltr">gofmt</code> وتُفحص بأداة <code dir="ltr">go vet</code>.
+        </p>
+        <p>
+          وشُغّل البرنامج الحقيقي أيضًا على أمثلة الاستخدام العشرة في وصف المشروع: كل سطر من أسطر
+          الناتج الـ83 يطابق الرسم المتوقع حرفًا بحرف.
+        </p>
+      </div>
+      <div class="table-wrap">
+        <table class="table table--stack">
+          <thead><tr><th scope="col">الاختبار</th><th scope="col">ما يثبته</th></tr></thead>
+          <tbody>
+            <tr><td data-label="الاختبار"><code dir="ltr">TestSubjectExamples</code></td><td data-label="ما يثبته">أمثلة وصف المشروع العشرة كلها، من النص الفارغ إلى سطرين من الكلمات</td></tr>
+            <tr><td data-label="الاختبار"><code dir="ltr">TestMainPrintsExactly</code></td><td data-label="ما يثبته">يطبع البرنامج الحقيقي الرسم بالضبط، دون سطر فارغ زائد</td></tr>
+            <tr><td data-label="الاختبار"><code dir="ltr">TestEdgeCases</code></td><td data-label="ما يثبته">فواصل أسطر فقط، وفاصل أسطر حقيقي، وفاصل في البداية، ومسافة وحدها</td></tr>
+            <tr><td data-label="الاختبار"><code dir="ltr">TestUnsupportedCharacter</code></td><td data-label="ما يثبته">الحرف غير المعروف يعطي خطأً واضحًا ولا يُطبع شيء، حتى لو كان في السطر الثاني</td></tr>
+            <tr><td data-label="الاختبار"><code dir="ltr">TestUsageMessageText</code>، <code dir="ltr">TestMainErrorPath</code></td><td data-label="ما يثبته">العدد الخاطئ من المدخلات يعطي رسالة الاستخدام الصحيحة على مخرج الأخطاء ورمز خروج 1</td></tr>
+            <tr><td data-label="الاختبار"><code dir="ltr">TestLoadBanner</code></td><td data-label="ما يثبته">تُحمَّل ملفات الرسوم الثلاثة: 95 حرفًا، و8 أسطر لكل حرف، بعرض متساوٍ ودون رموز خفية</td></tr>
+            <tr><td data-label="الاختبار"><code dir="ltr">TestLoadBannerErrors</code>، <code dir="ltr">TestRunWithoutBanner</code></td><td data-label="ما يثبته">ملف الرسوم المفقود، أو الناقص بسطر واحد، يعطي خطأً واضحًا بدلًا من توقف البرنامج</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h3 class="sub">رسائل خطأ واضحة مع رمز خروج 1</h3>
+      <ul class="checks">
+        <li>عدد غير صحيح من المدخلات: تظهر رسالة <code dir="ltr">usage: go run . "&lt;text&gt;"</code></li>
+        <li>حرف ليس في ملف الرسوم: تظهر رسالة <code dir="ltr">unsupported character: 'é'</code> مع اسم الحرف</li>
+        <li>ملف الرسوم غير موجود: تظهر رسالة <code dir="ltr">cannot read banner file</code> مع السبب</li>
+        <li>ملف الرسوم ناقص: تظهر رسالة <code dir="ltr">banner file is incomplete</code></li>
+        <li>تذهب الأخطاء إلى مخرج الأخطاء، فلا يستقبل أمر مثل <code dir="ltr">| cat -e</code> إلا الرسوم</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" id="notes">
+    <div class="wrap">
+      <h2 class="section__head">ملاحظات</h2>
+      <ul class="checks">
+        <li>يستخدم المكتبة القياسية للغة <span lang="en" dir="ltr">Go</span> فقط: <code dir="ltr">os</code> و<code dir="ltr">strings</code> و<code dir="ltr">errors</code> و<code dir="ltr">fmt</code>.</li>
+        <li>أول مشروعات سلسلة <span lang="en" dir="ltr">ascii-art</span>. تعيد المشروعات التالية استخدام شيفرة الرسم هذه لاختيار نمط الرسم، والكتابة في ملف، ومحاذاة النص وتلوينه، وتحويل الرسم إلى نص، وعرضه عبر صفحة ويب.</li>
+        <li>مشروع جماعي لفريق من شخصين في أكاديمية <span lang="en" dir="ltr">01&nbsp;Talent</span>.</li>
+        <li>إدارة الإصدارات بأداة <span lang="en" dir="ltr">Git</span>، مع حفظ التغييرات عند كل مرحلة عاملة.</li>
+        <li>الشيفرة المصدرية محفوظة على خادم <span lang="en" dir="ltr">Git</span> الخاص بأكاديمية <span lang="en" dir="ltr">01&nbsp;Talent</span>.</li>
+      </ul>
+      <div class="case-next">
+        <a class="btn" href="/ar/programming/#projects">كل المشروعات</a>
+        <a class="btn btn--quiet" href="mailto:mohamed.hani@mh-business.net?subject=ascii-art">استفسر عن هذا المشروع</a>
+        <a class="btn btn--quiet" href="/ar/programming/go-reloaded/">المشروع السابق: <span lang="en" dir="ltr">go-reloaded</span></a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot__inner">
+    <p>محمد هاني، القاهرة</p>
+    <p><a href="mailto:mohamed.hani@mh-business.net" dir="ltr">mohamed.hani@mh-business.net</a></p>
+  </div>
+</footer>
+
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "4f0756c437364f05b1e5e710a22f9daf"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
