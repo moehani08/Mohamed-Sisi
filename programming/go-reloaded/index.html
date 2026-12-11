@@ -193,6 +193,9 @@
             <tr><td data-label="Situation"><code>hello , world (up, 2)</code></td><td data-label="Behaviour"><code>HELLO, WORLD</code></td><td data-label="Reason">A lone comma is not counted as a word</td></tr>
             <tr><td data-label="Situation"><code>don't</code></td><td data-label="Behaviour">Unchanged</td><td data-label="Reason">An apostrophe inside a word is not a quote mark</td></tr>
             <tr><td data-label="Situation">Text over several lines</td><td data-label="Behaviour">Each line processed separately, line breaks kept</td><td data-label="Reason">An instruction on one line should not change words on another</td></tr>
+            <tr><td data-label="Situation"><code>(up, 0)</code></td><td data-label="Behaviour">Instruction removed, nothing changed</td><td data-label="Reason">Zero words means change nothing</td></tr>
+            <tr><td data-label="Situation"><code>(cap,6)</code> with no space after the comma</td><td data-label="Behaviour">Works like <code>(cap, 6)</code></td><td data-label="Reason">People often leave out the space, and the meaning is still clear</td></tr>
+            <tr><td data-label="Situation"><code>3.14</code> or <code>hello,world</code></td><td data-label="Behaviour">Left as written</td><td data-label="Reason">Only punctuation at the start of a word is moved, so numbers are never split</td></tr>
           </tbody>
         </table>
       </div>
@@ -211,6 +214,11 @@
           available, invalid numbers, mixed punctuation like <code>?!</code> and two quoted
           phrases on one line. Code is formatted with <code>gofmt</code> and checked with
           <code>go vet</code>.
+        </p>
+        <p>
+          The project is graded by peer auditors. Before the audit, I ran the brief's four usage
+          examples and the four official audit examples by hand, and the output matched the
+          expected text exactly, character for character.
         </p>
       </div>
       <div class="table-wrap">

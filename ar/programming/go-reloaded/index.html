@@ -181,6 +181,9 @@
             <tr><td data-label="الحالة"><code dir="ltr">hello , world (up, 2)</code></td><td data-label="السلوك"><code dir="ltr">HELLO, WORLD</code></td><td data-label="السبب">الفاصلة المنفردة لا تُحسب كلمة</td></tr>
             <tr><td data-label="الحالة"><code dir="ltr">don't</code></td><td data-label="السلوك">دون تغيير</td><td data-label="السبب">الفاصلة العليا داخل الكلمة ليست علامة اقتباس</td></tr>
             <tr><td data-label="الحالة">نص من عدة أسطر</td><td data-label="السلوك">كل سطر يُعالج منفردًا مع الحفاظ على فواصل الأسطر</td><td data-label="السبب">لا ينبغي أن تغيّر تعليمة في سطر كلمات سطر آخر</td></tr>
+            <tr><td data-label="الحالة"><code dir="ltr">(up, 0)</code></td><td data-label="السلوك">حذف التعليمة دون تغيير أي كلمة</td><td data-label="السبب">صفر كلمات يعني ألا يتغير شيء</td></tr>
+            <tr><td data-label="الحالة"><code dir="ltr">(cap,6)</code> دون مسافة بعد الفاصلة</td><td data-label="السلوك">تعمل مثل <code dir="ltr">(cap, 6)</code></td><td data-label="السبب">كثيرًا ما تُنسى المسافة، والمعنى يظل واضحًا</td></tr>
+            <tr><td data-label="الحالة"><code dir="ltr">3.14</code> أو <code dir="ltr">hello,world</code></td><td data-label="السلوك">تبقى كما كُتبت</td><td data-label="السبب">لا تُنقل إلا علامات الترقيم في بداية الكلمة، فلا تنقسم الأرقام أبدًا</td></tr>
           </tbody>
         </table>
       </div>
@@ -198,6 +201,10 @@
           الفارغ، والمسافات الزائدة، والعدد الأكبر من الكلمات المتاحة، والأرقام غير الصالحة، ومجموعات
           الترقيم المختلطة مثل <code dir="ltr">?!</code>، وعبارتين مقتبستين في سطر واحد. وتُنسَّق الشيفرة
           بأداة <code dir="ltr">gofmt</code> وتُفحص بأداة <code dir="ltr">go vet</code>.
+        </p>
+        <p>
+          ويُقيَّم المشروع على يد مدققين من الزملاء. وقبل التدقيق، شغّلت يدويًا أمثلة الاستخدام الأربعة
+          في وصف المشروع وأمثلة التدقيق الرسمية الأربعة، فجاء المُخرج مطابقًا للنص المتوقع حرفًا بحرف.
         </p>
       </div>
       <div class="table-wrap">
