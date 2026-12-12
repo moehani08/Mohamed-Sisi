@@ -1466,3 +1466,6 @@ td[data-label="Key functions"] code, td[data-label="الدوال الرئيسي�
   color:var(--ink);
   white-space:pre;
 }
+
+/* Second link on a project card (code on GitHub) */
+.project__links a + a{ margin-inline-start:1.5rem; }
